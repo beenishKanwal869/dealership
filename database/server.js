@@ -33,4 +33,5 @@ app.post("/insert_review", async (req, res) => {
   res.json({ id });
 });
 
-app.listen(3030, () => console.log("Dealer service on :3030"));
+const PORT = process.env.PORT || 3030;
+app.listen(PORT, () => console.log(`Dealer service on :${PORT}`));
