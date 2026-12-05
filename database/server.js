@@ -10,7 +10,7 @@ mongoose.connect(process.env.MONGO_URL || "mongodb://localhost:27017/dealerships
 const Dealer = mongoose.model("Dealer", new mongoose.Schema({
   id: Number, full_name: String, city: String, state: String, address: String }));
 const Review = mongoose.model("Review", new mongoose.Schema({
-  id: Number, dealership: Number, name: String, review: String, car_make: String, car_model: String }));
+  id: Number, dealership: Number, name: String, review: String, car_make: String, car_model: String, purchase_date: String, car_year: Number }));
 
 const seed = async () => {
   if (await Dealer.countDocuments()) return;
