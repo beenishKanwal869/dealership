@@ -1,0 +1,11 @@
+:root { --ink:#1d2a33; --paper:#f7f8f5; --accent:#0b6e4f; --line:#d5dbd6; }
+* { box-sizing: border-box; }
+body { margin:0; font:16px/1.6 system-ui,sans-serif; color:var(--ink); background:var(--paper); }
+nav { display:flex; gap:1.5rem; padding:1rem 2rem; background:var(--ink); }
+nav a { color:#cfd8d3; text-decoration:none; }
+nav a.active { color:#fff; border-bottom:2px solid var(--accent); }
+main { max-width:960px; margin:2rem auto; padding:0 1rem; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.5rem; }
+.person { border:1px solid var(--line); padding:1rem; background:#fff; }
+.person img { width:100%; aspect-ratio:1; object-fit:cover; }
+a:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
