@@ -4,7 +4,7 @@ from django.contrib.auth.models import User
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from .models import CarModel
-from .restapis import analyze_review_sentiments, get_request, post_review
+from .restapis import analyze_review_sentiments, get_product_request, get_request, post_review
 
 
 @csrf_exempt
@@ -62,3 +62,14 @@ def get_cars(request):
     cars = [{"CarModel": m.name, "CarMake": m.car_make.name}
             for m in CarModel.objects.select_related("car_make")]
     return JsonResponse({"CarModels": cars})
+
+
+def get_products(request):
+    make = request.GET.get("make")
+    data, status = get_product_request(f"/products?make={make}" if make else "/products")
+    return JsonResponse(data, status=status)
+
+
+def get_product_details(request, product_id):
+    data, status = get_product_request(f"/products/{product_id}")
+    return JsonResponse(data, status=status)

@@ -11,4 +11,6 @@ urlpatterns = [
     path("reviews/dealer/<int:dealer_id>", views.get_dealer_reviews),
     path("add_review", views.add_review),
     path("get_cars", views.get_cars),
+    path("products", views.get_products),
+    path("product/<int:product_id>", views.get_product_details),
 ]
