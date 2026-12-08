@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: product-details
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: product-details }
+  template:
+    metadata:
+      labels: { app: product-details }
+    spec:
+      containers:
+        - name: product-details
+          image: YOUR_REGISTRY/product-details:latest
+          ports:
+            - containerPort: 5060
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: product-details
+spec:
+  selector: { app: product-details }
+  ports:
+    - port: 5060
+      targetPort: 5060
+  type: LoadBalancer
